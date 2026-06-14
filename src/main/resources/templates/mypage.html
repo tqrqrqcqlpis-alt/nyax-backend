@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ニャックス - マイページ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+<div class="profile-card">
+
+    <div class="profile-icon">
+        😺
+    </div>
+
+    <h2>たらにゃん</h2>
+
+    <p>
+        猫1匹と暮らしています。<br>
+        毎日猫に振り回されています🐱
+    </p>
+
+    <button class="edit-btn">
+        ✏️ プロフィール編集
+    </button>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>154</h3>
+            <p>獲得肉球🐾</p>
+        </div>
+
+        <div class="stat">
+            <h3>12</h3>
+            <p>投稿数📝</p>
+        </div>
+
+        <div class="stat">
+            <h3>38</h3>
+            <p>フォロー👥</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="cat-card">
+
+    <h2>🐱 一緒に暮らす猫</h2>
+
+    <div class="cat-list">
+
+        <div class="cat-item">
+            <h3>くつみちゃん</h3>
+            <p>2歳 / メス</p>
+        </div>
+
+        
+
+    </div>
+
+</div>
+
+<div class="about-card">
+
+    <h2>📌 自己紹介</h2>
+
+    <p>
+        好きな猫：黒猫🐈<br>
+        好きなこと：猫吸い<br>
+        休日は猫とまったり過ごしています🐾
+    </p>
+
+</div>
+
+<div class="recent-posts">
+
+    <h2>📝 最近の投稿</h2>
+
+    <div class="post">
+        <h3>たらにゃん</h3>
+        <p>
+            うちの猫が今日もキーボードを占領しています。
+        </p>
+        <button class="like-btn">🐾 12</button>
+    </div>
+
+    <div class="post">
+        <h3>たらにゃん</h3>
+        <p>
+            新しいおもちゃを買ったら大興奮でした！
+        </p>
+        <button class="like-btn">🐾 28</button>
+    </div>
+
+</div>
+
+ 
+
+  
+</body>
+</html>

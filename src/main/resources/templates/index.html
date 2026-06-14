@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ニャックス - 一覧画面</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+
+<p th:if="${message}" class="flash-message" th:text="${message}"></p>
+
+<div th:each="post : ${posts}" class="post">
+    <h3>たまにゃん</h3>
+	<p class="post-time" th:text="${#temporals.format(post.createdAt, 'yyyy/MM/dd HH:mm')}"></p>
+    <p th:text="${post.content}"></p>
+	<div class="post-actions">
+		<form th:action="@{/post/like/{id}(id=${post.id})}"
+		      method="post">
+		    <button type="submit">
+		        🐾 <span th:text="${post.likes}"></span>
+		    </button>
+		</form>
+
+	    <form th:action="@{/post/delete/{id}(id=${post.id})}" method="post">
+			<button type="submit"
+			            onclick="return confirm('本当に削除しますか？')">
+			        🗑️
+			    </button>
+	    </form>
+	</div>
+</div>
+
+  <div class="post">
+    <h3>たまにゃん</h3>
+    <p>うちの猫が今日もキーボードを占領しています。</p>
+    <button>🐾 12</button>
+</div>
+
+<div class="post">
+    <h3>みけママ</h3>
+    <p>新しいおもちゃを買ったら大興奮！</p>
+    <button>🐾 28</button>
+</div>
+
+<div class="post">
+    <h3>クロ好き</h3>
+    <p>ダンボールを置いた瞬間に入居完了。</p>
+    <button>🐾 41</button>
+</div>
+</body>
+</html>

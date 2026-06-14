@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ニャックス - 投稿画面</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+
+     <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+
+<div class="post-form">
+
+    <h2>✏️ 投稿を作成</h2>
+
+    <p>今日の猫エピソードを投稿しよう🐱</p>
+
+	<form action="/post" method="post">
+
+	    <textarea
+	        name="content"
+	        placeholder="猫との日常を投稿してみよう..."
+	    ></textarea>
+
+	    <button class="submit-btn">
+	        🐾 投稿する
+	    </button>
+
+	</form>
+</div>
+
+ 
+
+  
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!-- src/main/resources/templates/fragments/navbar.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="navbar">
+    <nav>
+        
+        <a th:href="@{/post}">投稿</a>
+        <a th:href="@{/mypage}">マイページ</a>
+        <a th:href="@{/logout}">ログアウト</a>
+    </nav>
+</div>
+
+</body>
+</html>
