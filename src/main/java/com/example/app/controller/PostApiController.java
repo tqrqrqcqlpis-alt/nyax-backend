@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -60,5 +61,22 @@ public class PostApiController {
     @DeleteMapping("/posts/{id}")
     public void deletePost(@PathVariable Long id) {
         postRepository.deleteById(id);
+    }
+
+    @GetMapping("/posts/{id}")
+    public Post getPost(@PathVariable Long id) {
+        return postRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("post not found"));
+    }
+    
+    @PutMapping("/posts/{id}")
+    public Post updatePost(@PathVariable Long id, @RequestBody Post req) {
+        Post post = postRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("not found"));
+
+        post.setContent(req.getContent());
+        post.setUpdatedAt(java.time.LocalDateTime.now());
+
+        return postRepository.save(post);
     }
 }
